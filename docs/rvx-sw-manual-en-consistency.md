@@ -8,6 +8,11 @@
 
 - To enhance performance, users must explicitly assign variables to cacheable regions and manage their consistency manually.
 
+!!! tip
+    If you use `rvx_orca` or `rvx_orca_plus` and keep the automatically configured caching policy instead of setting it manually, data consistency management is not required.
+
+    If you use the Rocket core, manual data consistency management is always required.
+
 ## Prerequisites
 
 - Users should understand caching mechanisms and cache architectures from a computer architecture perspective.
@@ -47,28 +52,36 @@
 
 ## Cacheability of Variables
 
-![](figures/cacheability.png)
+The cacheability of a variable depends on how it is declared in C code and on the caching policy.
 
-- the figure below is the most accurate.
+```c
+#include "ervp_variable_allocation.h"
 
-- Static variables
+// Cacheability                        // NONE  SAFE  MOST
 
-    - This does not refer to variables declared with the static keyword.
+const int coef[16] = { ... };          //  X     O     O    constant
+int count;                             //  X     X     X    global (default)
+NOTCACHED_DATA int done_flag;          //  X     X     X    global, NOTCACHED_DATA
+CACHED_DATA int lut[1024];             //  X     X     △    global, CACHED_DATA
+BIG_DATA int weight[65536] = { ... };  //  X     X     △    global, BIG_DATA
+BIG_DATA_BSS int buffer[65536];        //  X     X     △    global, BIG_DATA_BSS
 
-    - Generally, these variables do not require consistency management, regardless of the caching policy.
+int main()                             // X/O    O     O    text (program code)
+{
+  int sum = 0;                         //  X     O     O    local
+  int* data = malloc(4096);            //  X     X     △    dynamic
+  ...
+}
+```
 
-    - If global variables are cached for performance optimization, appropriate attributes must be set (see [Data Consistency Management](rvx-sw-manual-en-consistency.md)).
+- O: Cached
 
-    - If hardware IP reads a local variable via a pointer, consistency management becomes necessary—but such usage typically reflects poor coding practice.
+- X: Not cached
 
-- Dynamic variables (allocated by `malloc`)
+- △: Cached, but consistency must be managed by software.
 
-    - Under the CACHING_NONE and CACHING_SAFE policies, consistency management is not required.
+    - The user must include `core_dependent.h` and call `flush_cache()` where the data is shared with hardware IPs or other cores.
 
-    - If the CACHING_MOST policy is used, consistency management is required for dynamically allocated variables.
+- To cache global variables for performance, use the attributes above (see [Caching Region Assignment](rvx-sw-manual-en-caching.md)).
 
-- Consistency Management
-
-    - Include the header file `core_dependent.h`.
-
-    - Insert `flush_cache()` at your discretion.
+- If a hardware IP accesses a local variable through a pointer, consistency management is required, but such usage generally reflects poor coding practice.

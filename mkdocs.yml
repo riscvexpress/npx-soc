@@ -85,5 +85,6 @@ nav:
           - HDL Code Structure: rvx-feature-manual-en-hdlstructure.md
           - User IP Integration: rvx-feature-manual-en-userip.md
   - More:
+      - FAQ: faq.md
       - NPX Bibtex: npx/npx-bibtex.md
       - RVX Bibtex: rvx-bibtex.md

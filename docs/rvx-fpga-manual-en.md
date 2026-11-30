@@ -213,15 +213,4 @@ Connect the five labeled signals using wires according to the mapping below.
 
 ### FTDI Drivers for Telnet
 
-If you use only Telnet on Windows without installing Vivado,  
-you need to install the FTDI driver.
-
-#### Instruction
-
-=== "Windows"
-
-    Install the VCP drivers from <https://ftdichip.com/drivers>.
-
-=== "Linux"
-
-    No additional installation is required.
+If you use only Telnet on Windows without installing Vivado, see [FAQ](faq.md#the-fpga-board-is-not-detected-on-windows-without-vivado).

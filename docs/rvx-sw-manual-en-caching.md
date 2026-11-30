@@ -8,6 +8,9 @@
 
 - Consistency management is required for these variables.
 
+!!! tip
+    The easiest and best way to resolve insufficient non-cacheable memory is to declare global variables as `const` whenever possible.
+
 ## How to Specify Allocation
 
 - In C code, global variables can be explicitly assigned to specific data linking sections by using attributes.

@@ -50,6 +50,20 @@
 - Result:  
     A bitstream and reports are generated in the `#(fpga dir)/imp_result` directory.
 
+### Retrying with More Effort When Timing Fails
+
+- Prerequisite: `Generating an FPGA Bitstream`
+
+- Use this when `make imp` fails due to timing problems.  
+    It retries the implementation with more optimization effort, which takes longer.
+
+- Command:
+
+    ```text
+    cd #(fpga dir)
+    make imp_route_opt
+    ```
+
 ### Cleaning All Vivado Results
 
 ```text
@@ -82,35 +96,13 @@ For the following functionalities, you must power on the FPGA board and connect 
 
 #### Command
 
-=== "Linux"
+```text
+cd #(fpga dir)
+make printf
+```
 
-    ```text
-    cd #(fpga dir)
-    make printf
-    ```
-
-=== "Windows"
-
-    ![](figures/printf-en.png)
-
-    *Device Manager and PuTTY.*
-
-    ```text
-    cd #(fpga dir)
-    make printf
-    ```
-
-    > Device Manager and PuTTY will be launched.
-
-    Check the USB Serial Port number in Device Manager.
-
-    > In the figure below, the port number is COM8.
-
-    On PuTTY, configure the settings as highlighted by the three red boxes in the figure below.
-
-    > If you save the session, you can reuse these settings later.
-
-    Open
+> The serial terminal is opened automatically on both Linux and Windows.  
+> To connect to the board manually, see [FAQ](faq.md#how-do-i-connect-to-the-serial-terminal-manually-on-windows).
 
 ### Running an Application on the FPGA Prototype
 
@@ -231,17 +223,3 @@ make app_list
 cd #(platform dir)
 make clean_imp
 ```
-
-### Enabling Keyboard Input in Minicom
-
-![](figures/minicom-setup.png)
-
-*Minicom Setup.*
-
-```text
-sudo minicom -s
-```
-
-Select "Serial port setup".
-
-Configure the settings as shown in the figure below.

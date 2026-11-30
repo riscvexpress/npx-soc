@@ -15,8 +15,7 @@ Follow this page only when you use snnForge alone, without RVX (e.g., [Training 
 git clone https://github.com/riscvexpress/snn-forge.git
 ```
 
-On Windows, clone into a short path (e.g., `D:\work`).
-PyTorch installs files with long paths, and the installation fails if the full path exceeds 260 characters.
+On Windows, clone into a short path (e.g., `D:\work`). See [FAQ](../faq.md#pytorch-installation-fails-on-windows).
 
 ## Python3 Setup for snnForge
 

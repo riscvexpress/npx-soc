@@ -12,7 +12,9 @@
 
     - AMD Vivado FPGA Tool
 
-        - The required version depends on the FPGA board used ([FPGA Manual](rvx-fpga-manual-en.md)).
+        - Vivado 2022.1 or later is required.
+
+        - The required version and license may differ depending on the FPGA board used ([FPGA Manual](rvx-fpga-manual-en.md)).
 
 - A High-Performance Computer
 

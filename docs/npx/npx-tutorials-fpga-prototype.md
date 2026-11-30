@@ -36,8 +36,7 @@ make install
 > snnForge is installed automatically in `#(cloned directory)/snn_forge`.  
 > For details of each step, see the [Installation Manual](../rvx-installation-manual-en.md).
 
-If `make install` fails with `No rule to make target 'install'`, the submodules are missing.  
-Run `git submodule update --init` and try again.
+If `make install` fails, see [FAQ](../faq.md#make-install-fails-with-no-rule-to-make-target-install).
 
 === "Linux"
 
