@@ -20,7 +20,7 @@ Each platform directory has a `README.md` with the same content as the pages bel
 | Platform | Description |
 | --- | --- |
 | [test_clock](examples/test_clock.md) | Clocks defined in the platform XML and assigned to clock domains |
-| [test_fileio](examples/test_fileio.md) | Fakefile API: open, read, and write files by name |
+| [test_fakefile](examples/test_fakefile.md) | Fakefile API: open, read, and write files by name |
 | [test_flash](examples/test_flash.md) | SPI flash for app binaries and the flash file system (littlefs) |
 | [test_gpio](examples/test_gpio.md) | User GPIO read by polling or by interrupt |
 | [test_ila](examples/test_ila.md) | Xilinx ILA added to the FPGA implementation |

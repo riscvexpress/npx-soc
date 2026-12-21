@@ -65,7 +65,7 @@ cd #(cloned directory)
 make check_install
 ```
 
-> Python3, pip, Git, make, and the shell used by make are checked.  
+> Python3 (3.8 or later), pip, Git, curl or wget (Linux only), uv (optional), make, and the shell used by make are checked.  
 > Each result is printed with [ OK ], [WARN], or [FAIL].  
 > The number of errors and warnings is printed at the end.
 

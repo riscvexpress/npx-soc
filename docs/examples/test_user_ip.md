@@ -53,6 +53,7 @@ Any other offset returns `pslverr`.
 
 | App | Description |
 |---|---|
+| `hello` | prints `Hello World!` |
 | `test_mmio` | writes `x`=3, `y`=6, `z`=4, runs add, sub and mac and prints `z` after each (4, 9, -3, 21); finally writes to an invalid offset |
 
 ## Run

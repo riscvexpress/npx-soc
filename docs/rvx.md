@@ -40,4 +40,4 @@ RVX (RISC-V eXpress) generates MCU-class RISC-V SoCs with user-defined hardware 
 
 **Paper Title:** Developing TEI-Aware Ultralow-Power SoC Platforms for IoT End Nodes  
 **Journal:** IEEE Internet of Things Journal, vol. 8, no. 6, 2021  
-**URL:** <https://ieeexplore.ieee.org/document/9208740> (Open Access) · [Bibtex](rvx-bibtex.md)
+**URL:** <https://ieeexplore.ieee.org/document/9208740> (Open Access) · [Bibtex](bibtex.md#rvx)

@@ -12,9 +12,9 @@
 
     - AMD Vivado FPGA Tool
 
-        - Vivado 2022.1 or later is required.
+        - Vivado 2023.2 or later is required. Depending on the FPGA chip used, a newer version may be required.
 
-        - The required version and license may differ depending on the FPGA board used ([FPGA Manual](rvx-fpga-manual-en.md)).
+        - The required license may differ depending on the FPGA board used ([FPGA Manual](rvx-fpga-manual-en.md)).
 
 - A High-Performance Computer
 
@@ -49,10 +49,6 @@
 - For Linux systems, the locale setting must be `en_US.UTF-8`.
 
     - If using a GUI, set the language format to United States.
-
-    - Or, comment out the line `SendEnv LANG LC*` in `/etc/ssh/ssh_config`
-
-        - i.e., add a `#` at the beginning).
 
 - For Windows 11 systems, Smart App Control must be turned off.
 

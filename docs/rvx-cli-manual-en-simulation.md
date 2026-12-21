@@ -114,6 +114,8 @@ make #(app name).all // make clean #(app name).resim
 
 - Included Process:
 
+    - `Cleaning All Simulation Results`
+
     - `Cleaning Build Results`
 
     - `Building an Application`
@@ -142,6 +144,10 @@ make #(app name).debug_hw
 
 - Included Process:
 
+    - `Cleaning All Simulation Results`
+
+    - `Cleaning Build Results`
+
     - `Building an Application`
 
     - `Compiling the Platform RTL Code`
@@ -167,18 +173,13 @@ cd #(sim dir)
 make app_list
 ```
 
-### Compiling the Platform RTL Code One by One
+### Compiling All RTL Code Including Libraries
 
-This command helps identify missing include files.
+This command also compiles the library and simulation source directories, and helps identify missing include files.  
+It builds the `hello` application first, so the platform must have a `hello` application.
 
 ```text
 cd #(sim dir)
 make compile_test_all
 ```
 
-### Identifying RTL Compilation Failures
-
-```text
-cd #(sim dir)
-make compile_check
-```

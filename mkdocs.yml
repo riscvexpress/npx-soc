@@ -64,13 +64,17 @@ nav:
           - Caching Region Assignment: rvx-sw-manual-en-caching.md
           - Data Consistency: rvx-sw-manual-en-consistency.md
           - Standard Library Porting: rvx-sw-manual-en-stdlib.md
+          - File I/O: rvx-sw-manual-en-fileio.md
           - Miscellaneous: rvx-sw-manual-en-misc.md
       - Feature Manuals:
           - Overview: rvx-feature-manual-en.md
+          - Debugging on FPGA: rvx-feature-manual-en-debugging.md
+          - HDL Code Structure: rvx-feature-manual-en-hdlstructure.md
+          - User IP Integration: rvx-feature-manual-en-userip.md
           - Examples:
               - Overview: rvx-tutorials-example.md
               - test_clock: examples/test_clock.md
-              - test_fileio: examples/test_fileio.md
+              - test_fakefile: examples/test_fakefile.md
               - test_flash: examples/test_flash.md
               - test_gpio: examples/test_gpio.md
               - test_ila: examples/test_ila.md
@@ -81,10 +85,6 @@ nav:
               - test_profiling: examples/test_profiling.md
               - test_sim: examples/test_sim.md
               - test_user_ip: examples/test_user_ip.md
-          - Debugging on FPGA: rvx-feature-manual-en-debugging.md
-          - HDL Code Structure: rvx-feature-manual-en-hdlstructure.md
-          - User IP Integration: rvx-feature-manual-en-userip.md
   - More:
       - FAQ: faq.md
-      - NPX Bibtex: npx/npx-bibtex.md
-      - RVX Bibtex: rvx-bibtex.md
+      - Bibtex: bibtex.md

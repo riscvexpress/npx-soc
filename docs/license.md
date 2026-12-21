@@ -8,7 +8,7 @@ NPX is available for non-commercial research use with proper citation.
 
 - Each component keeps its original license, provided either as a license file in its directory or in the headers of its source files.
 
-- All of them are free to use, including commercially, under their respective licenses (Apache 2.0, BSD, MIT, Solderpad).
+- All of them are free to use, including commercially, under their respective licenses (Apache 2.0, BSD, MIT, Solderpad, GPL, LGPL).
 
 ## ETRI-Developed Hardware
 

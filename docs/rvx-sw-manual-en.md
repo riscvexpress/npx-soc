@@ -10,6 +10,10 @@
 
 [SW - Standard Library Porting](rvx-sw-manual-en-stdlib.md)
 
+## File I/O
+
+[SW - File I/O: Fakefile and Flash File System](rvx-sw-manual-en-fileio.md)
+
 ## Data Consistency Management
 
 [SW - Data Consistency Management](rvx-sw-manual-en-consistency.md)

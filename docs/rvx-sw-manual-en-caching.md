@@ -17,6 +17,8 @@
 
     - \#include "ervp_variable_allocation.h"
 
+- NOTCACHED_DATA and CACHED_DATA have no effect on platforms without a cache.
+
 - NOTCACHED_DATA
 
     - Forces the variable to be allocated in a non-cacheable memory region.
@@ -29,7 +31,7 @@
 
 - BIG_DATA
 
-    - Forces the variable to be allocated in a cacheable memory region.
+    - Forces the variable to be allocated in a cacheable memory region under CACHING_MOST. Under CACHING_SAFE, it is NOT cached.
 
     - Data consistency must be maintained manually, regardless of the caching policy.
 
@@ -37,7 +39,7 @@
 
 - BIG_DATA_BSS
 
-    - Forces the variable to be allocated in a cacheable memory region.
+    - Forces the variable to be allocated in a cacheable memory region under CACHING_MOST. Under CACHING_SAFE, it is NOT cached.
 
     - Data consistency must be maintained manually, regardless of the caching policy.
 

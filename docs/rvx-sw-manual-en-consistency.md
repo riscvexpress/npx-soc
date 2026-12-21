@@ -9,9 +9,9 @@
 - To enhance performance, users must explicitly assign variables to cacheable regions and manage their consistency manually.
 
 !!! tip
-    If you use `rvx_orca` or `rvx_orca_plus` and keep the automatically configured caching policy instead of setting it manually, data consistency management is not required.
+    If you use `rvc_orca` or `rvc_orca_plus` and keep the automatically configured caching policy instead of setting it manually, data consistency management is not required.
 
-    If you use the Rocket core, manual data consistency management is always required.
+    If you use a Rocket core (`rvc_rocket_big` or `rvc_rocket_opt`), manual data consistency management is always required.
 
 ## Prerequisites
 
@@ -27,7 +27,7 @@
 
 *Caching policy defined in `#(platform xml)`.*
 
-- The caching policy can be defined in the `#(platform xml)` file (refer to the figure below).
+- The caching policy can be defined in the `#(platform xml)` file (refer to the figure above).
 
 - CACHING_NONE
 

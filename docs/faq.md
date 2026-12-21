@@ -22,7 +22,8 @@ The RTL simulator is selected automatically from the executables found in the `P
 
 - If it is not detected, add the simulator's installation path to `PATH`
   ([Linux](conventions.md#adding-a-directory-to-the-path-variable) / [Windows](conventions.md#setting-environment-variables)).
-- If multiple simulators are installed, set `rtl_simulator` in `${RVX_RELEASE_HOME}/.rvx_tool_config` to one of `xcelium`, `ncsim`, `modelsim`, or `xsim`.
+- If multiple simulators are installed, set `rtl_simulator` in `${RVX_RELEASE_HOME}/.rvx_tool_config` to one of `xcelium`, `ncsim`, `questasim`, `modelsim`, `xsim`, or `verilator`.
+- If no simulator is detected, `xsim` is used.
 
 ### NPX stopped working after I moved the repository.
 
@@ -33,8 +34,8 @@ cd ${RVX_RELEASE_HOME}
 make path
 ```
 
-> The path of each module is printed in the form of 'RVX_XXX_HOME = #(absolute path)'.  
-> If a module is NOT found, a message is printed and it is excluded from the file.
+> The path of each module is printed in the form of 'RVX_XXX_HOME = #(absolute path) (#(source))'.  
+> If a module is NOT found, a message is printed and its path is left empty in the file.
 
 ## FPGA
 

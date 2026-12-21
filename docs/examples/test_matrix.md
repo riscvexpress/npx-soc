@@ -35,6 +35,7 @@ size and data types are also defines at the top of `main.c`.
 
 | App | Description |
 |---|---|
+| `hello` | prints `Hello World!` |
 | `verify_matrix_basic` | 8x8 int8 add, sub, ewmult, mult with a zero, one or identity matrix, so the expected result is the input (`make verify`) |
 | `verify_gemm_opt` | 10x10 int8 add, sub, ewmult, mult and mult with accumulate, random matrices |
 | `verify_blocked_gemm_opt` | the same without accumulate, 17x17, to test matrices larger than one hardware block |

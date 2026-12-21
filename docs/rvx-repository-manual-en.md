@@ -44,8 +44,9 @@ make snapshot SNAPSHOT_DIR=#(cloned directory of your repo)
 ```
 
 > The top-level files and the NPX modules are copied.  
-> A submodule is registered at the same commit as in the original repository.  
+> A submodule is registered at the commit currently checked out in the original repository.  
 > A module downloaded by make install is copied but NOT staged.  
+> The commit of each module is recorded in 'rvx_snapshot_info.xml'.  
 > The changes are staged, but NOT committed.
 
 Check the changes with git status, and then commit and push them.
@@ -53,6 +54,8 @@ Check the changes with git status, and then commit and push them.
 - \#(cloned directory of your repo) must NOT contain the original repository.
 
 - If a module is NOT found, a warning is printed and it is NOT included.
+
+- If a module has uncommitted changes, they are included, and `modified` is set to `yes` in `rvx_snapshot_info.xml`.
 
 ## Including Every Module in Your Repository
 
@@ -66,11 +69,7 @@ make snapshot SNAPSHOT_DIR=#(cloned directory of your repo) VENDOR=1
 
 > Each module is copied into the directory without 'rvx_' (e.g. rvx_binary → binary).  
 > rvx_install and rvx_util keep their names.  
-> Every module is staged, and no submodule is used.  
-> The commit of each module is recorded in 'rvx_version_lock.xml'.
-
-If a module has uncommitted changes,  
-they are included, but NOT recorded in `rvx_version_lock.xml`.
+> Every module is staged, and no submodule is used.
 
 ## Copying Platforms
 

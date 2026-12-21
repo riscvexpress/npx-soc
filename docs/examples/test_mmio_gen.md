@@ -86,7 +86,7 @@ To add `util/mmio` to a new platform, run `make mmio` in `util`.
     `readyin` read stalls 10 cycles; counts `write_cmd`, `read_cmd` and
     `onehot_cmd` accesses; the user RTL returns the inverted value of the
     `general` array, the lower word first for wide registers, and the `wfifo`
-    data plus 1 through the `rfifo`. Prints `verify_util_mmio passed`.
+    data plus 1 through the `rfifo`. Prints `PASS`.
 
 ### verify_mmiox1
 
@@ -95,6 +95,10 @@ To add `util/mmio` to a new platform, run `make mmio` in `util`.
     read, input push and output pop. The simulation model in
     `user/sim/include/sim_user_region.vh` returns fixed status and log values
     and loops the input back to the output.
+
+### hello
+
+- **Purpose:** prints `Hello World!`.
 
 ## Run
 

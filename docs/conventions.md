@@ -43,7 +43,7 @@ Notation used in the manuals, and OS tips referenced from them.
 
     - Type `SystemPropertiesAdvanced.exe` into the Windows Search bar, and run it.
 
-    - Or, run `#(cloned directory)\install\open_system_properties.bat`.
+    - Or, run `open_system_properties.bat` in the rvx_binary directory (`RVX_BINARY_HOME` in `${RVX_RELEASE_HOME}/rvx_config_path.mh`).
 
     - Or, run `SystemPropertiesAdvanced.exe` from the command line.
 

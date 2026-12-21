@@ -22,8 +22,6 @@
 
 - Vivado freely supports this board.
 
-- Vivado 2022.1 or later is required.
-
 - Installation of `Olimex Driver` and `Telnet` is required (See Miscellaneous section).
 
 ### Connection to your computer
@@ -50,8 +48,6 @@
 
 - A one-year temporary Vivado license is included with the board purchase.
 
-- Vivado 2022.1 or later is required.
-
 - Installation of `Olimex Driver` and `Telnet` is required (See Miscellaneous section).
 
 ### Connection to your computer
@@ -77,8 +73,6 @@
 - A valid license for Vivado is required.
 
 - A one-year temporary Vivado license is included with the board purchase.
-
-- Vivado 2022.1 or later is required.
 
 - Installation of `RVX-EB` Driver and `Telnet` is required (See Miscellaneous section).
 
@@ -150,7 +144,7 @@ Connect the five labeled signals using wires according to the mapping below.
 
     Run the zadig program
 
-    > Run 'zadig-2.5.exe' from the ${RVX_RELEASE_HOME}\ windows_binary directory.  
+    > Run 'zadig-2.9.exe' from the rvx_binary directory ('RVX_BINARY_HOME' in ${RVX_RELEASE_HOME}/rvx_config_path.mh).  
     > Or, Download it from 'https://zadig.akeo.ie' and run it.
 
     In the zadig program,
@@ -174,7 +168,7 @@ Connect the five labeled signals using wires according to the mapping below.
 
     Run the zadig program
 
-    > Run 'zadig-2.5.exe' from the ${RVX_RELEASE_HOME}\ windows_binary directory.  
+    > Run 'zadig-2.9.exe' from the rvx_binary directory ('RVX_BINARY_HOME' in ${RVX_RELEASE_HOME}/rvx_config_path.mh).  
     > Or, Download it from 'https://zadig.akeo.ie' and run it.
 
     In the zadig program,

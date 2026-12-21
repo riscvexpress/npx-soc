@@ -1,4 +1,4 @@
-# test_fileio
+# test_fakefile
 
 ## Overview
 
@@ -30,9 +30,10 @@ directory. The files written by the app are copied to `dump/fakefile/`.
 
 | App | Description |
 |---|---|
-| `verify_fileio` | writes `test.txt`, appends to it and reads it back; copies `mat_int.csv` and compares the copy; prints `[verify_fileio] PASS` (`make verify`) |
-| `test_fileio_sim` | writes `test.txt` with `rv`, then appends `x` |
-| `test_fileio` | copies `tiger_small.jpg` twice, then converts it to `tiger_small_4.bmp` |
+| `hello` | prints `Hello World!` |
+| `verify_fakefile` | needs the input file `mat_int.csv`; writes `test.txt`, appends to it and reads it back; copies `mat_int.csv` and compares the copy; prints `PASS` (`make verify`) |
+| `test_fakefile_sim` | writes `test.txt` with `rv`, then appends `x` |
+| `test_fakefile` | copies `tiger_small.jpg` twice, then converts it to `tiger_small_4.bmp` |
 | `test_matrix_file` | reads a matrix from CSV (int8 and float32), changes one element, writes it to `*_modified.csv` |
 
 ## Run
@@ -43,7 +44,7 @@ RTL simulation:
 make syn
 make sim_rtl
 cd sim_rtl
-make verify_fileio.sim
+make verify_fakefile.sim
 ```
 
 FPGA:
@@ -55,6 +56,6 @@ cd imp_#(fpga name)_#(date)
 make imp
 make program
 make printf                      # in another shell
-make test_fileio.run
+make test_fakefile.run
 make dump.fakefile
 ```

@@ -10,6 +10,9 @@ need and extend it.
 - Core `rvc_orca_plus`, 2 user cores, 64 kB SRAM, slow DRAM, timer, PLIC
 - Ready-made slide switch `switch_slide_readymade_0` and a 2-bit user GPIO
     `switch_slide1`
+- 1-bit user GPIO `sim_stimulus_start`: software sets it to start a testbench
+    stimulus in RTL simulation. On `arty-100t` it goes to the unconnected
+    header pin IO41 (N17).
 - User IP `i_itr_gen` (`user/rtl/src/itr_gen_apb.v`): raises and lowers 4
     user interrupt lines from software
 - Default FPGA: `arty-100t`
@@ -86,9 +89,10 @@ enable_interrupt_trap();
 ### verify_gpio_debounce
 
 - **Purpose:** GPIO debouncing.
-- **Method:** enabling debouncing on `switch_slide1` starts the testbench's
-    debounce stimulus: 3 presses with contact bounce. RISE on slide0 must fire
-    exactly 3 times.
+- **Method:** debouncing on slide0 is enabled by the platform init. Setting
+    `sim_stimulus_start` to 1 starts the testbench's debounce stimulus: 3
+    presses of slide0 with contact bounce, then `switch_slide1` = 3 as the end
+    marker. RISE on slide0 must fire exactly 3 times.
 
 ### verify_plic_mask_priority
 
@@ -123,13 +127,17 @@ enable_interrupt_trap();
 ### test_gpio_itr_loop
 
 - **Purpose:** GPIO interrupt, judged by a person (FPGA or RTL simulation).
-- **Method:** prints `gpio 0` on each slide0 rise and `gpio 1` while slide1
-    is 2 or higher; never exits.
+- **Method:** prints `gpio 0` on each slide0 rise and `gpio 1: #(value)`
+    while slide1 is 2 or higher; never exits.
 
 ### test_gpio_polling_loop
 
 - **Purpose:** GPIO input without interrupts, judged by a person.
 - **Method:** prints the switch values every test period; never exits.
+
+### hello
+
+- **Purpose:** prints `Hello World!`.
 
 ## Run
 

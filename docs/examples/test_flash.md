@@ -27,22 +27,27 @@ and map `spi_flash_sdq[2]`, `spi_flash_sdq[3]` with `PULLUP TRUE` in
 `pinmap/spi_flash.xdc`. Set the SPI clock with `<spi_freq_hz>`
 (default 1 MHz). QSPI currently supports Spansion/Infineon flash only.
 
-## Reading the flash
+## Using the file system
 
-In the FPGA directory. Each command clears and recreates its own `dump/` subdirectory.
+See [File I/O: Flash File System](../rvx-sw-manual-en-fileio.md#flash-file-system) for:
 
-| Command | Output |
-|---|---|
-| `make dump.flash_fs` | `dump/flash_fs/files/` — the files in the file system, and `dump/flash_fs/flash_fs.bin`, the image (only blocks in use are transferred, the rest is 0xFF) |
-| `make dump.flash_fs_raw` | `dump/flash_fs_raw/flash_fs.bin` — the raw file system region; chunks that are all 0x00 or all 0xFF are not transferred |
-| `make dump.unified_flash_image` | `dump/unified_flash_image/*.mcs` — the whole flash, for boards that share it with the bitstream |
-| `make dump.fakefile` | `dump/fakefile/` — files written by an app (formerly `make dump`) |
+- the API and how to enable it in an app
+- adding a file from a PC (`make flash_fs.write`)
+- reading files to a PC (`make dump.flash_fs`, `make dump.flash_fs_raw`)
+- giving the file system region to the app binary (`make flash_fs.disable`, `make flash_fs.enable`)
 
-- `make dump.flash_fs` needs the Python package `littlefs-python` (installed by `rvx_install`).
-    To extract an image on another PC: `python rvx_devkit/util/extract_flash_fs.py -i flash_fs.bin -b #(sector size) -o files`.
-- `make dump.flash_fs_raw DUMP_OFFSET=0x0 DUMP_SIZE=0x10000` reads part of the file system.
-- `make dump.unified_flash_image` needs `make #(app).flash` first, and
-    reconfigures the FPGA, so run `make program` after it.
+## Reading the whole flash
+
+For boards that share the flash with the bitstream, in the FPGA directory:
+
+```text
+make #(app).flash
+make dump.unified_flash_image
+make program
+```
+
+- `dump/unified_flash_image/*.mcs` is the whole flash image.
+- `make dump.unified_flash_image` reconfigures the FPGA, so run `make program` after it.
 - To copy the image to another board of the same type:
 
     ```text
@@ -50,29 +55,17 @@ In the FPGA directory. Each command clears and recreates its own `dump/` subdire
     vivado -mode batch -source program_flash_image_wo_rvx.#(date).tcl
     ```
 
-## Adding a file to the flash
-
-In the FPGA directory:
-
-```text
-make flash_fs.write FILE=big.bin [FS_PATH=/data/big.bin]
-```
-
-Verified on `edge-19pm` and `edge`: a 4 MB file takes about 100 s (about 40 KB/s).
-
-- `flash_server` writes the file through littlefs, so existing files stay as they are.
-- `FS_PATH` defaults to `/#(file name)`. Missing parent directories are created.
-- It fails if `FS_PATH` already exists or the file system has no room for the file.
-- The file is written as `FS_PATH.tmp` and renamed at the end, so an interrupted write leaves no partial file under `FS_PATH`.
-
 ## Apps
 
 | App | Description |
 |---|---|
 | `verify_flash_fs` | basic file write/read and remount (RTL sim and FPGA, `make verify`) |
 | `verify_flash_fs_fpga` | 128 kB file, file API checks, boot counter |
+| `flash_server` | serves the host's flash commands (`make #(app).flash`, `dump.flash_fs`, `dump.flash_fs_raw`, `flash_fs.write`), which build it automatically |
 | `test_flash_id` | read flash ID and status/config registers (read-only) |
 | `test_flash_speed_fpga` | find the maximum SPI clock (**overwrites the last FS sector**) |
+| `hello` | prints `Hello World!` |
+| `sieve` | prints the prime numbers up to 256 |
 
 ## Run
 
@@ -93,12 +86,7 @@ cd imp_#(fpga name)_#(date)
 make imp
 make program
 make printf                      # in another shell
-make verify_flash_fs_fpga.run    # expect "[LFS] PASS"
+make verify_flash_fs_fpga.run    # expect "PASS" at the end
 ```
 
 Run `verify_flash_fs_fpga` again: the boot count must go up by one.
-
-## Known issues
-
-- The first flash command after FPGA configuration returns wrong data.
-    The driver works around it with one dummy read.

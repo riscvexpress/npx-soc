@@ -46,6 +46,7 @@ Ready-made switches and LEDs are added by count instead:
 
 | App | Description |
 |---|---|
+| `hello` | prints `Hello World!` |
 | `test_gpio_polling_loop` | prints the 3 switch bits every test period; never exits |
 | `test_gpio_itr_loop` | prints `gpio 0` on each slide0 rise and `gpio 1: #(value)` while slide1 is 2 or higher; never exits |
 

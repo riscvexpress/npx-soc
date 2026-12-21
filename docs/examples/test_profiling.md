@@ -39,7 +39,7 @@ clock (`TICK_HZ`) otherwise.
 - **Method:** measures `delay_us` of 1 us to 5 ms with the real clock; it must
     be at least the requested time and at most 10 us + 1 % longer. With
     `mcycle`, also checks `delay_cycle` and `delay_ns` within 100 cycles.
-    Prints `[verify_delay] PASS`.
+    Prints `PASS`.
 
 ### verify_profiling
 
@@ -47,7 +47,11 @@ clock (`TICK_HZ`) otherwise.
 - **Method:** repeats sections of 100 us, 1 ms and 5 ms; each must have the
     right call count and an average within 20 us + 1 %. A nested section must
     include the inner sections and the profiling overhead. Prints
-    `[verify_profiling] PASS`.
+    `PASS`.
+
+### hello
+
+- **Purpose:** prints `Hello World!`.
 
 ## Run
 

@@ -33,7 +33,7 @@ In the application directory, users can develop and compile the application soft
 
 The application software must be written in C,  
 and the source code should be stored in `#(app dir)/src`.  
-The location of the source code can be changed by modifying `#(app dir)`.
+The location of the source code can be changed by setting `SRC_DIR` in `#(app dir)/rvx_each.mh`.
 
 ### Building an Application (Including Compiling)
 
@@ -53,7 +53,7 @@ The location of the source code can be changed by modifying `#(app dir)`.
 ### Cleaning Build Results
 
 The following files and/or directories are maintained:  
-`./Makefile`, `./compile_list`, and `./src`
+`./Makefile`, `./compile_list`, `./rvx_each.mh`, `./src`, and `./include`
 
 ```text
 cd #(app dir)

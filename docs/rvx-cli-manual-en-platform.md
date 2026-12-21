@@ -69,8 +69,11 @@ The structure under `#(platform dir)` is as follows:
 
 ### Cleaning All Platform Results
 
-The following files and/or directories are maintained:  
-`./#(platform name).xml`, `./app`, `./user`, and `./util`
+The following files and/or directories are deleted:  
+`./arch`, `./header`, `./sim_rtl`, `./imp_*`, and archive files (`*.tar`, `*.tar.gz`, `*.zip`)
+
+The build results of `./util` and of every application in `./app` are also cleaned.  
+Other files and directories, such as `./#(platform name).xml`, `./app`, `./user`, `./util`, and `./fpga_component`, are maintained.
 
 ```text
 cd #(platform dir)

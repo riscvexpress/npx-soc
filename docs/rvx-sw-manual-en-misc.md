@@ -14,7 +14,7 @@
 
 - All cores execute the same program, and their behavior can be differentiated using their own `EXCLUSIVE_ID`.
 
-    - \#include "core_dependent.h"
+    - \#include "ervp_core_id.h"
 
 - Custom lock and barrier mechanisms are provided for synchronization.
 
