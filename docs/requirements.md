@@ -30,9 +30,7 @@
 
     - NPX-compatible OS
 
-        - CentOS 7 / 8
-
-        - Redhat 8 / 9
+        - RHEL / Rocky Linux 8 / 9 (CentOS 7 is not supported)
 
         - Ubuntu 18 / 20 / 22 (recommended) / 24
 
@@ -45,10 +43,6 @@
         - WSL and VirtualBox
 
         - USB-connected FPGA devices are not accessible.
-
-- For Linux systems, the locale setting must be `en_US.UTF-8`.
-
-    - If using a GUI, set the language format to United States.
 
 - For Windows 11 systems, Smart App Control must be turned off.
 

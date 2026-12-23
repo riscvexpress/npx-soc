@@ -22,7 +22,7 @@ so any installation method is acceptable as long as the [Objective] is met.
     git --version
     ```
 
-    ### Instruction @ CentOS
+    ### Instruction @ RHEL / Rocky Linux
 
     ```text
     sudo yum install make curl git
