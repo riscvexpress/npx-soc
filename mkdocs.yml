@@ -85,6 +85,9 @@ nav:
               - test_profiling: examples/test_profiling.md
               - test_sim: examples/test_sim.md
               - test_user_ip: examples/test_user_ip.md
+  - chipGauge <span class="beta-badge">BETA</span>:
+      - Overview: chipgauge/index.md
+      - Measuring PPA: chipgauge/chipgauge-usage.md
   - More:
       - FAQ: faq.md
       - Bibtex: bibtex.md

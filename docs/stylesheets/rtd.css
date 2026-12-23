@@ -27,3 +27,23 @@
 .grid.cards > ul > li > p { margin-bottom: .4em; }
 .grid.cards hr { margin: .4em 0 .8em; }
 .rvx-funding { color: #666; font-size: 90%; }
+
+/* "Beta" badge next to a feature name */
+.beta-badge {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  border-radius: 0.8em;
+  background: #e67e22;
+  color: #fff;
+  font-size: 0.6em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+}
+h1 .beta-badge { font-size: 0.45em; }
+.wy-menu-vertical .caption .beta-badge {
+  font-size: 0.55em;
+  padding: 0 0.45em;
+  line-height: 1.6;
+  vertical-align: 0.15em;
+}

@@ -20,6 +20,12 @@ NPX is an integrated framework for developing lightweight neuromorphic processor
 
     RISC-V SoC Generation
 
+-   **[chipGauge](chipgauge/index.md)** <span class="beta-badge">BETA</span>
+
+    ---
+
+    PPA Measurement with Open-Source Tools
+
 </div>
 
 ## Key Features
