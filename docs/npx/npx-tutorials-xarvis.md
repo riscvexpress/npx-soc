@@ -14,7 +14,8 @@ To run the trained network on hardware, see [Tutorial 2](npx-tutorials-prototypi
 
 snnForge uses a configuration file for each application, which defines preprocessing steps, training parameters, and network structures.
 These files are located in `#(cloned directory)/app`, in the `<name>.snn.jsonc` format (JSON with comments).
-An example configuration file is `mnist_app.snn.jsonc`.
+An example configuration file is `mnist_app.snn.jsonc`.  
+To understand the format or edit it with the GUI, see [GUI and Application File](npx-gui-manual-en.md).
 
 ## Training an Example Application
 

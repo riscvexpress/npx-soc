@@ -30,9 +30,9 @@
 
     - NPX-compatible OS
 
-        - RHEL / Rocky Linux 8 / 9 (CentOS 7 is not supported)
+        - RHEL 8 / 9 (or compatible, e.g., Rocky Linux)
 
-        - Ubuntu 18 / 20 / 22 (recommended) / 24
+        - Ubuntu 20 / 22 / 24
 
         - Windows 10 Home / Enterprise
 

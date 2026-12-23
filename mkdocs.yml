@@ -43,6 +43,7 @@ nav:
   - snnForge:
       - Overview: npx/index.md
       - Installation: npx/npx-installation-manual-en.md
+      - GUI & Application File: npx/npx-gui-manual-en.md
   - RVX:
       - Overview: rvx.md
       - Installation:

@@ -1,14 +1,5 @@
 # chipGauge: Measuring PPA <span class="beta-badge">BETA</span>
 
-## Overview
-
-chipGauge runs only on Linux (x86-64).
-
-`make #(pdk)` in an RVX platform creates the directory 'imp_#(pdk)_#(date)'. All steps of chipGauge run in this directory.
-
-- `nangate45` can be used as #(pdk) as it is.
-- To use another open library, add its description to 'imp_class/#(pdk)' and its technology cells to 'hwlib_pdk/#(pdk)' in the chipGauge repository.
-
 ## Preparing the Platform
 
 ```text
@@ -18,7 +9,8 @@ make nangate45
 cd imp_nangate45_#(date)
 ```
 
-> 'sim_rtl' of the platform is not needed: the testbench is generated in the imp directory.
+- `make #(pdk)` creates the directory 'imp_#(pdk)_#(date)'. All the following steps run in this directory.
+- `nangate45` can be used as #(pdk) as it is. To use another open library, add its description to 'imp_class/#(pdk)' and its technology cells to 'hwlib_pdk/#(pdk)' in the chipGauge repository.
 
 ## Installing the Process Library
 
@@ -29,7 +21,7 @@ make install_pdk
 - Downloads the process library of the imp directory (e.g., `nangate45`) from [OpenROAD-flow-scripts](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts) into the 'pdk' directory of chipGauge.
 - Run it once for each library. A library that is already installed is shared by all platforms.
 
-## Synthesis
+## Gate-Level Synthesis
 
 ```text
 make copy_rtl
@@ -60,7 +52,7 @@ make power JSON=boot.json
 | `make all` | `clean_power`, `syn_gate` and `power` in order |
 
 - `JSON` may be omitted from `power`, `analyze_power`, `clean_power` and `all` if the imp directory has only one JSON file.
-- The switching activity is recorded with Xcelium, so `make power` requires Xcelium.
+- The gate-level simulation uses the RTL simulator set in RVX ([FAQ](../faq.md#the-rtl-simulator-is-not-detected-or-i-want-to-use-a-different-one)).
 - `make gui` provides buttons for all of these commands.
 
 ### JSON Items

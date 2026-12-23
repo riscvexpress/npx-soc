@@ -47,3 +47,30 @@ h1 .beta-badge { font-size: 0.45em; }
   line-height: 1.6;
   vertical-align: 0.15em;
 }
+/* a nav page title cannot hold HTML (it goes into <title>), so its badge comes from CSS;
+   on the page itself, its link is "#", so it is found by the badge of its h1 (beta-page) */
+.wy-menu-vertical a[href$="npx-gui-manual-en.html"]::after,
+body:has(h1 .beta-page) .wy-menu-vertical li.toctree-l1.current > a::after {
+  content: "BETA";
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0 0.45em;
+  border-radius: 0.8em;
+  background: #e67e22;
+  color: #fff;
+  font-size: 0.6em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+  vertical-align: 0.15em;
+}
+.wy-menu-vertical li.toctree-l2 a[href*="npx-gui-manual-en.html#"]::after { content: none; }
+/* the same size for both sidebar badges, whatever the font size of the item */
+.wy-menu-vertical .caption .beta-badge,
+.wy-menu-vertical a[href$="npx-gui-manual-en.html"]::after,
+body:has(h1 .beta-page) .wy-menu-vertical li.toctree-l1.current > a::after {
+  font-size: 8px;
+  line-height: 13px;
+  padding: 0 4px;
+  letter-spacing: 0.4px;
+}

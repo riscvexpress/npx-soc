@@ -10,6 +10,10 @@ snnForge trains spiking neural networks with [snnTorch](https://snntorch.readthe
 
     Installed automatically with RVX. Install it separately only to use snnForge alone.
 
+-   **[GUI & Application File](npx-gui-manual-en.md)** <span class="beta-badge">BETA</span>
+
+    Create and edit SNN applications (`.snn.jsonc`).
+
 -   **[Training with snnForge](npx-tutorials-xarvis.md)**
 
     Train an example SNN with snnForge only, without hardware.

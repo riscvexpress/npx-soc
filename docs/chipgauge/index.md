@@ -18,7 +18,7 @@ chipGauge is installed automatically with RVX. It runs only on Linux (x86-64).
 
 | Step | Tool | Result |
 |---|---|---|
-| Synthesis | Yosys | netlist, area |
+| Gate-level synthesis | Yosys | netlist, area |
 | Timing analysis | OpenSTA | setup timing with ideal clocks |
-| Gate-level simulation | RTL simulator (Xcelium for power) | switching activity (SAIF) |
+| Gate-level simulation | RTL simulator | switching activity (SAIF) |
 | Power analysis | OpenSTA | power of each module |
