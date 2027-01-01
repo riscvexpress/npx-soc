@@ -37,6 +37,18 @@ make path
 > The path of each module is printed in the form of 'RVX_XXX_HOME = #(absolute path) (#(source))'.  
 > If a module is NOT found, a message is printed and its path is left empty in the file.
 
+### What are the restrictions on CentOS 7.9?
+
+CentOS 7.9 must be up to date, with the latest updates installed.  
+CentOS 7.0 to 7.8 are not supported.
+
+The following restrictions apply.
+
+- Only the ORCA cores (`rvc_orca`, `rvc_orca_plus`) and the Rocket cores (`rvc_rocket_big`, `rvc_rocket_opt`) can be used.
+- snnForge can train on the CPU only.
+- None of the GUI features can be used.
+- `make snapshot` cannot be used.
+
 ## FPGA
 
 ### The FPGA board is not detected on Windows without Vivado.

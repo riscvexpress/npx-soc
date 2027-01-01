@@ -32,6 +32,8 @@
 
         - RHEL 8 / 9 (or compatible, e.g., Rocky Linux)
 
+        - CentOS 7.9\* (\*[What are the restrictions on CentOS 7.9?](faq.md#what-are-the-restrictions-on-centos-79))
+
         - Ubuntu 20 / 22 / 24
 
         - Windows 10 Home / Enterprise
